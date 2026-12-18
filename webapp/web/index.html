@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>GoLearn · Go 语言互动教程</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2300add8'/%3E%3Ctext x='32' y='43' font-family='Consolas,monospace' font-size='30' font-weight='700' text-anchor='middle' fill='%2308212e'%3EGo%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/assets/app.css">
+</head>
+<body>
+  <svg class="svg-sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-menu" viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><polygon points="7 4.5 19 12 7 19.5" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-bug" viewBox="0 0 24 24"><path d="M12 4a4 4 0 0 0-4 4v5a4 4 0 0 0 8 0V8a4 4 0 0 0-4-4z"/><path d="M8 10H4M20 10h-4M8.5 14l-3.5 2.2M15.5 14l3.5 2.2M8.5 8.2L5 6.2M15.5 8.2L19 6.2M12 17.2V21"/></symbol>
+    <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><rect x="7" y="5" width="3.5" height="14" rx="1" fill="currentColor" stroke="none"/><rect x="13.5" y="5" width="3.5" height="14" rx="1" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-step-over" viewBox="0 0 24 24"><circle cx="12" cy="16.5" r="2.4"/><path d="M4 12a8 8 0 0 1 14.2-2.8"/><polyline points="19 5 19 9.5 14.5 9.5"/></symbol>
+    <symbol id="i-step-in" viewBox="0 0 24 24"><path d="M12 3.5v9.5"/><polyline points="8.3 9.5 12 13.2 15.7 9.5"/><circle cx="12" cy="18.5" r="2.2"/></symbol>
+    <symbol id="i-step-out" viewBox="0 0 24 24"><path d="M12 14V4.8"/><polyline points="8.3 8.5 12 4.8 15.7 8.5"/><circle cx="12" cy="18.8" r="2.2"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24"><polyline points="2.5 4.5 2.5 10 8 10"/><path d="M5.1 15a8 8 0 1 0 1.9-8.6L2.5 10"/></symbol>
+    <symbol id="i-format" viewBox="0 0 24 24"><line x1="3" y1="5" x2="21" y2="5"/><line x1="8" y1="10" x2="21" y2="10"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="8" y1="20" x2="21" y2="20"/><circle cx="4.2" cy="10" r="1.1" fill="currentColor" stroke="none"/><circle cx="4.2" cy="20" r="1.1" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><polyline points="20 6.5 9 17.5 4 12.5"/></symbol>
+    <symbol id="i-check-circle" viewBox="0 0 24 24"><path d="M21.5 11.1V12a9.5 9.5 0 1 1-5.6-8.7"/><polyline points="21.5 4 12 13.6 9.2 10.8"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+    <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6.2l-5.4 9.2A2 2 0 0 0 6.3 21h11.4a2 2 0 0 0 1.7-2.6L14 9.2V3"/><line x1="7.5" y1="15" x2="16.5" y2="15"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><circle cx="3.6" cy="6" r="1.3" fill="currentColor" stroke="none"/><circle cx="3.6" cy="12" r="1.3" fill="currentColor" stroke="none"/><circle cx="3.6" cy="18" r="1.3" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></symbol>
+    <symbol id="i-save" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></symbol>
+    <symbol id="i-lecture" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></symbol>
+    <symbol id="i-chevron-right" viewBox="0 0 24 24"><polyline points="9 6 15 12 9 18"/></symbol>
+    <symbol id="i-chevron-left" viewBox="0 0 24 24"><polyline points="15 6 9 12 15 18"/></symbol>
+  </svg>
+
+  <div id="app">
+    <header class="topbar">
+      <button id="btn-sidebar" class="icon-btn" title="显示 / 隐藏课程目录" aria-label="显示或隐藏课程目录"><svg><use href="#i-menu"/></svg></button>
+      <div class="brand">
+        <span class="brand-mark">Go</span>
+        <div class="brand-text">
+          <strong>GoLearn</strong>
+          <span>写代码 · 读讲义 · 动手学 Go</span>
+        </div>
+      </div>
+      <div class="topbar-center">
+        <div class="view-switch" role="tablist" aria-label="移动端视图切换">
+          <button id="btn-view-lecture" class="active"><svg><use href="#i-lecture"/></svg>讲义</button>
+          <button id="btn-view-code"><svg><use href="#i-code"/></svg>代码</button>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <div class="progress-chip" id="progress-chip" title="学习进度保存在本机">
+          <span class="progress-label">学习进度</span>
+          <div class="progress-track"><div id="progress-bar" class="progress-fill"></div></div>
+          <span id="progress-text" class="progress-text">– / –</span>
+        </div>
+        <span id="go-version" class="version-chip" title="当前使用的 Go 工具链">Go …</span>
+      </div>
+    </header>
+
+    <div class="layout">
+      <div id="sidebar-scrim" class="sidebar-scrim"></div>
+      <aside id="sidebar" class="sidebar" aria-label="课程目录">
+        <div class="sidebar-head">
+          <span class="sidebar-title">课程目录</span>
+          <span id="chapter-count" class="sidebar-count"></span>
+        </div>
+        <nav id="course-nav" class="course-nav"></nav>
+        <div class="sidebar-foot">
+          <div class="foot-tip"><strong>你的副本</strong><br>右侧编辑器改的是本机私有副本，随时可以「重置」找回原始代码。</div>
+        </div>
+      </aside>
+
+      <main id="main" class="main">
+        <section id="lecture-pane" class="lecture-pane" aria-label="讲义">
+          <div class="lecture-header">
+            <div class="lecture-heading">
+              <span id="lecture-part" class="eyebrow"></span>
+              <h1 id="lecture-title">正在加载课程…</h1>
+            </div>
+            <div class="lecture-actions">
+              <button id="btn-outline" class="ghost-btn on-paper" title="本节目录"><svg><use href="#i-list"/></svg><span>本节目录</span></button>
+              <button id="btn-done" class="done-btn" title="把这章标记为已学完"><svg><use href="#i-check"/></svg><span>标记为已完成</span></button>
+            </div>
+            <div id="outline-popover" class="popover hidden" role="dialog" aria-label="本节目录">
+              <div class="popover-head"><span>本节目录</span><button id="btn-outline-close" class="popover-close" aria-label="关闭目录"><svg><use href="#i-x"/></svg></button></div>
+              <div id="outline-list" class="outline-list"></div>
+            </div>
+          </div>
+          <div id="lecture-scroll" class="lecture-scroll" tabindex="-1">
+            <article id="lecture-body" class="markdown-body"></article>
+            <footer id="lecture-footer" class="lecture-footer"></footer>
+          </div>
+        </section>
+
+        <div id="drag-lecture" class="resizer-v" title="拖动调整讲义与代码区宽度" role="separator" aria-orientation="vertical"></div>
+
+        <section id="workbench" class="workbench" aria-label="代码工作台">
+          <div class="wb-top">
+            <div id="file-tabs" class="file-tabs" role="tablist" aria-label="源文件"></div>
+            <div class="wb-utils">
+              <span id="save-status" class="save-status" aria-live="polite"></span>
+              <button id="btn-format" class="ghost-btn" title="对副本运行 gofmt 格式化所有 Go 文件"><svg><use href="#i-format"/></svg><span>格式化</span></button>
+              <button id="btn-reset" class="ghost-btn danger-hover" title="丢弃本副本的修改，恢复为原始教程代码"><svg><use href="#i-reset"/></svg><span id="btn-reset-label">重置</span></button>
+            </div>
+          </div>
+
+          <div class="toolbar">
+            <div class="tool-group primary-tools">
+              <button id="btn-run" class="tool-btn run" title="运行当前副本 (go run .)"><svg><use href="#i-play"/></svg><span>运行</span></button>
+              <button id="btn-test" class="tool-btn test" title="运行本章测试 (go test -count=1 ./...)"><svg><use href="#i-flask"/></svg><span>测试</span></button>
+              <button id="btn-vet" class="tool-btn vet" title="静态检查 (go vet ./...)"><svg><use href="#i-shield"/></svg><span>vet</span></button>
+              <button id="btn-debug" class="tool-btn debug" title="启动调试会话：先设置断点，再点这里"><svg><use href="#i-bug"/></svg><span>调试</span></button>
+            </div>
+            <div id="debug-controls" class="debug-controls hidden">
+              <button id="btn-continue" class="dbg-btn" title="继续运行到下一个断点 (F5)"><svg><use href="#i-play"/></svg><span>继续</span></button>
+              <button id="btn-pause" class="dbg-btn" title="暂停程序 (F6)"><svg><use href="#i-pause"/></svg><span>暂停</span></button>
+              <button id="btn-step-over" class="dbg-btn" title="单步跳过：执行当前行，不进入函数 (F10)"><svg><use href="#i-step-over"/></svg><span>跳过</span></button>
+              <button id="btn-step-in" class="dbg-btn" title="单步进入：进入被调用的函数 (F11)"><svg><use href="#i-step-in"/></svg><span>进入</span></button>
+              <button id="btn-step-out" class="dbg-btn" title="单步跳出：执行完当前函数并返回调用处 (Shift+F11)"><svg><use href="#i-step-out"/></svg><span>跳出</span></button>
+              <button id="btn-debug-stop" class="dbg-btn stop" title="停止调试 (Shift+F5)"><svg><use href="#i-stop"/></svg><span>停止</span></button>
+            </div>
+            <div class="args-wrap">
+              <input id="run-args" type="text" spellcheck="false" autocomplete="off" placeholder="程序参数（可选）" aria-label="程序或测试的附加参数">
+            </div>
+          </div>
+
+          <div id="debug-banner" class="debug-banner hidden" role="status"></div>
+          <div id="editor-wrap" class="editor-wrap"><div id="editor" class="editor"></div></div>
+          <div id="drag-horizontal" class="resizer-h" title="拖动调整编辑器与终端高度" role="separator" aria-orientation="horizontal"></div>
+
+          <section class="bottom-panel" aria-label="终端与调试信息">
+            <div class="panel-head">
+              <div class="panel-tabs" role="tablist">
+                <button class="panel-tab active" data-panel="terminal" role="tab"><svg><use href="#i-code"/></svg>终端输出</button>
+                <button class="panel-tab" data-panel="debug" role="tab"><svg><use href="#i-bug"/></svg>变量与调用栈<span id="debug-tab-badge" class="tab-badge hidden"></span></button>
+              </div>
+              <div class="panel-meta">
+                <span id="run-pill" class="run-pill idle">就绪</span>
+                <span id="run-time" class="run-time"></span>
+                <button id="btn-clear" class="mini-btn" title="清空终端显示（不会停止正在运行的程序）"><svg><use href="#i-trash"/></svg><span>清空</span></button>
+              </div>
+            </div>
+            <div id="panel-terminal" class="panel-body terminal-body">
+              <div id="terminal" class="terminal" aria-live="polite"></div>
+              <div id="terminal-empty" class="empty-hint">
+                <div class="empty-art"><svg><use href="#i-play"/></svg></div>
+                <div>点击工具栏的 <b>运行</b>、<b>测试</b> 或 <b>调试</b> 开始动手实践</div>
+                <div class="empty-sub">输出会实时显示在这里 · 在左侧行号前点击可以设置断点</div>
+              </div>
+            </div>
+            <div id="panel-debug" class="panel-body debug-body hidden"></div>
+          </section>
+        </section>
+      </main>
+    </div>
+    <div id="lecture-busy" class="lecture-busy hidden"><span class="spinner"></span>正在加载讲义…</div>
+    <div id="toasts" class="toasts" aria-live="polite"></div>
+  </div>
+  <script type="module" src="/assets/app.js"></script>
+</body>
+</html>

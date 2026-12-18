@@ -1,0 +1,16 @@
+# 依赖与本地安装（npm install 还原）
+node_modules/
+
+# 本地构建产物（npm run build / go build 生成）
+webapp/bin/
+webapp/tools/bin/
+
+# 运行时数据（学习进度、各章私有副本等）
+data/
+webapp/data/
+
+# 测试与编辑器产物
+webapp/tools/e2e/shots/
+*.log
+.DS_Store
+Thumbs.db
